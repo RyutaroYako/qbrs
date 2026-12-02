@@ -14,10 +14,10 @@ LEVEL="$1"
 
 cd "$(git rev-parse --show-toplevel)"
 
-if ! command -v cargo-release >/dev/null 2>&1; then
-    echo "==> cargo-release not found; installing with 'cargo install cargo-release --locked'"
-    cargo install cargo-release --locked --version 1.1.7
-fi
+# Not behind a `command -v cargo-release` check: any installed version passes it, and
+# the tag would then be cut by a different cargo-release than `release.yaml` pins.
+echo "==> Ensuring cargo-release 1.1.7"
+cargo install cargo-release --locked --version 1.1.7
 
 BRANCH="$(git branch --show-current)"
 if [ "$BRANCH" != "main" ]; then
